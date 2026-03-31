@@ -1,0 +1,30 @@
+#include"header.h"
+#include"declare.h"
+
+int main()
+{
+#ifdef DEBUG
+	printf("%s Begin\n",__FILE__);
+#endif
+	test *ptr;
+	ptr=malloc(sizeof(test));
+	if(!ptr)
+	{
+		perror("malloc");
+		exit(EXIT_FAILURE);
+	}
+	ptr->id=msgget((key_t)30,0666|IPC_CREAT);
+	if(ptr->id < 0 )
+	{
+		perror("msgget");
+		exit(EXIT_FAILURE);
+	}
+#ifdef DEBUG
+	printf("%s queue has been created\n",__FILE__);
+#endif
+	
+#ifdef DEBUG
+	printf("%s End\n",__FILE__);
+#endif
+	return 0;
+}
